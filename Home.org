@@ -8,9 +8,12 @@ Menu
 
 1 - Configuraçao de Ambiente no Intelij IDE para ecossistema Spring + Java
 
-2 - Configuração de Banco de Dados
+[[https://github.com/MichelMoraes/PROJETO-DE-HELP-DEVELOPERS-JAVA/wiki/4---Configura%C3%A7%C3%A3o-de-usu%C3%A1rio-GIT-e-como-usar-no-dia-a-dia][2 Configuração do GIT e como usar no dia a dia.]]
 
-3 - Configuração de Visualizadores de Brokers Kafka
 
-[[https://github.com/MichelMoraes/PROJETO-DE-HELP-DEVELOPERS-JAVA/wiki/4---Configura%C3%A7%C3%A3o-de-usu%C3%A1rio-GIT-e-como-usar-no-dia-a-dia][4 Configuração do GIT e como usar no dia a dia.]]
+3 - Configuração de Banco de Dados
+
+4 - Configuração de Visualizadores de Brokers Kafka
+
+
 
