@@ -271,13 +271,13 @@ Normalmente os ### passos iniciais para começar a trabalhar seguem a seguinte r
 
 
 
-1 -  Você entra em repositorio do git, pegar o endereço para clonar
+1 -  Você entra em repositorio do git, pega o endereço para clonar
 ![image](https://user-images.githubusercontent.com/13774108/184974279-d9aa3ebd-67d6-4094-9610-cd65f2eba5c9.png)
 
 2 - Copiado o endereço, você abre o GIT BASH, entra na Pasta onde armazenará a versão do projeto, digite GIT CLONE e o Endereço obtivo no repositório.
 ![image](https://user-images.githubusercontent.com/13774108/184974835-216d7301-e15c-4e3d-b186-823b536caa4b.png)
 
-3 - Após esse passo o projeto estará clonado em sua máquina, geralmente você estará na branch default(master), para entrar na BRANC de trabalho 
+3 - Após esse passo o projeto estará clonado em sua máquina, geralmente você estará na branch default(master), para entrar na BRANCH de trabalho 
 você terá que digitar GIT CHECKOUT e o nome da branch, assim você navegará na branch algo e trabalhará nela.
 
 4 - Após abrir o código em sua IDE, verifique se vc está na BRANCH que deseja trabalhar. 
