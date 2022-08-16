@@ -266,7 +266,11 @@ O git push é o comando em que você transfere commits a partir do seu repositó
 ========================================
 
 
-Normalmente os passos iniciais para começar a trabalhar seguem a seguinte rotina:
+
+Normalmente os ### passos iniciais para começar a trabalhar seguem a seguinte rotina:
+
+
+
 1 -  Você entra em repositorio do git, pegar o endereço para clonar
 ![image](https://user-images.githubusercontent.com/13774108/184974279-d9aa3ebd-67d6-4094-9610-cd65f2eba5c9.png)
 
