@@ -1,1 +1,0 @@
-Welcome to the PROJETO-DE-HELP-DEVELOPERS-JAVA wiki!
