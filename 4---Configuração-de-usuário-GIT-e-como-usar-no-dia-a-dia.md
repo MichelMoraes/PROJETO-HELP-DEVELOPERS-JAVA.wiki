@@ -263,16 +263,25 @@ O git push é o comando em que você transfere commits a partir do seu repositó
 ### git push origin develop
 
 
+========================================
+
+
 Normalmente os passos iniciais para começar a trabalhar seguem a seguinte rotina:
 1 -  Você entra em repositorio do git, pegar o endereço para clonar
 ![image](https://user-images.githubusercontent.com/13774108/184974279-d9aa3ebd-67d6-4094-9610-cd65f2eba5c9.png)
+
 2 - Copiado o endereço, você abre o GIT BASH, entra na Pasta onde armazenará a versão do projeto, digite GIT CLONE e o Endereço obtivo no repositório.
 ![image](https://user-images.githubusercontent.com/13774108/184974835-216d7301-e15c-4e3d-b186-823b536caa4b.png)
+
 3 - Após esse passo o projeto estará clonado em sua máquina, geralmente você estará na branch default(master), para entrar na BRANC de trabalho 
 você terá que digitar GIT CHECKOUT e o nome da branch, assim você navegará na branch algo e trabalhará nela.
+
 4 - Após abrir o código em sua IDE, verifique se vc está na BRANCH que deseja trabalhar. 
+
 5 - Após ter feito a alteração ou criação de código, você então dará um GIT STATUS para ver qual itens foram alterados ou incluídos, caso seja projeto novo, você terá que dar um GIT ADD +nome do arquivo, caso os arquivos já estejam monitorados pelo GIT, você apenas dar um GIT COMMIT e passará a mensagem com -M '', assim as alterações estarão comitadas. Após ter incluído e comitado os arquivs, vc dará um GIT PUSH para enviar os arquivos 'COMIITADOS' para a branch que está no repositório GIT online. 
+
 6 - Antes de fazer um GIT PUSH é interessante e fortemente recomendado que você compile o código, faça testes, rode um MVN CLEAN INSTALL para atestar que suas alterações não quebraram o código.
+
 7 - Após atestar que está tudo ok, o trabalho se finalizaria no pedido de MERGE REQUEST, que é uma solicitação para um aprovador(TECH LEAD) onde você pede uma aprovação de seu código para ser incluído em uma outra BRANCH, geralmente para branhc DEVELOP ou outra, conforme a organização.
 
 
