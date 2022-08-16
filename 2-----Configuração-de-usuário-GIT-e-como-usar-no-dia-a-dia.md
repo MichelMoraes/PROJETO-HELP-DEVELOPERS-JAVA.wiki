@@ -286,7 +286,7 @@ você terá que digitar GIT CHECKOUT e o nome da branch, assim você navegará n
 
 6 - Antes de fazer um GIT PUSH é interessante e fortemente recomendado que você compile o código, faça testes, rode um MVN CLEAN INSTALL para atestar que suas alterações não quebraram o código.
 
-7 - Após atestar que está tudo ok, o trabalho se finalizaria no pedido de MERGE REQUEST, que é uma solicitação para um aprovador(TECH LEAD) onde você pede uma aprovação de seu código para ser incluído em uma outra BRANCH, geralmente para branhc DEVELOP ou outra, conforme a organização.
+7 - Após atestar que está tudo ok, o trabalho se finalizaria no pedido de MERGE REQUEST, que é uma solicitação para um aprovador(TECH LEAD) onde você pede uma aprovação de seu código para ser incluído em uma outra BRANCH, geralmente para branch DEVELOP ou outra, conforme a organização.
 
 
 
