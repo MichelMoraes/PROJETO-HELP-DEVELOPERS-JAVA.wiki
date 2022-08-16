@@ -8,8 +8,7 @@ Menu
 
 1 - Configuraçao de Ambiente no Intelij IDE para ecossistema Spring + Java
 
-[[https://github.com/MichelMoraes/PROJETO-DE-HELP-DEVELOPERS-JAVA/wiki/4---Configura%C3%A7%C3%A3o-de-usu%C3%A1rio-GIT-e-como-usar-no-dia-a-dia][2- Configuração do GIT e como usar no dia a dia.]]
-
+[[https://github.com/MichelMoraes/PROJETO-DE-HELP-DEVELOPERS-JAVA/wiki/2---Configura%C3%A7%C3%A3o-de-usu%C3%A1rio-GIT-e-como-usar-no-dia-a-dia][2 - Configuração do GIT e como usar no dia a dia.]]
 
 3 - Configuração de Banco de Dados
 
