@@ -52,8 +52,10 @@ Este comando faz exatamente a mesma coisa que o anterior, mas o diretório alvo 
 
 
 
-Básico
-git add
+### Básico
+
+### git add
+
 [Gravando Alterações](https://comandosgit.github.io/#gitadd1)
 
 Quando um repositório é inicialmente clonado, todos os seus arquivos estarão monitorados e inalterados porque você simplesmente os obteve e ainda não os editou. Conforme você edita esses arquivos, o Git passa a vê-los como modificados, porque você os alterou desde seu último commit. Você seleciona esses arquivos modificados e então faz o commit de todas as alterações selecionadas e o ciclo se repete.
@@ -64,7 +66,9 @@ Para passar a monitorar um novo arquivo, use o comando git add. Para monitorar o
 git add README
 Se você rodar o comando git status, você pode ver que o seu arquivo README agora está sendo monitorado. Os arquivos monitorados serão os que faram parte do commit.
 
-git status
+
+### git status
+
 [Verificando o Status](https://comandosgit.github.io/#gitstatus1)
 
 A principal ferramenta utilizada para determinar quais arquivos estão em quais estados é o comando:
@@ -80,7 +84,9 @@ O comando lhe mostra em qual branch você se encontra. Vamos dizer que você adi
 nothing added to commit but untracked files present (use "git add" to track)
 Você pode ver que o seu novo arquivo README não está sendo monitorado, pois está listado sob o cabeçalho "Untracked files" na saída do comando status. Não monitorado significa basicamente que o Git está vendo um arquivo que não existia na última captura (commit); o Git não vai incluí-lo nas suas capturas de commit até que você o diga explicitamente que assim o faça. Ele faz isso para que você não inclua acidentalmente arquivos binários gerados, ou outros arquivos que você não têm a intenção de incluir. Digamos, que você queira incluir o arquivo README, portanto vamos começar a monitorar este arquivo.
 
-git diff
+
+### git diff
+
 [Verificando Mudanças](https://comandosgit.github.io/#gitdiff1)
 
 Se o comando git status for muito vago — você quer saber exatamente o que você alterou, não apenas quais arquivos foram alterados — você pode utilizar o comando.
@@ -89,23 +95,28 @@ git diff
 Apesar do comando git status responder essas duas perguntas de maneira geral, o git diff mostra as linhas exatas que foram adicionadas e removidas — o patch, por assim dizer.
 Se você quer ver o que selecionou que irá no seu próximo commit, pode utilizar:
 
-git diff --cached
-git commit
+### git diff --cached
+
+
+### git commit
+
 [Commits](https://comandosgit.github.io/#gitcommit1)
 
 Armazena o conteúdo atual do índice em um novo commit, juntamente com uma mensagem de registro do usuário que descreve as mudanças.
 Se usa o commit depois de já ter feito o git add, para fazer o commit:
 
-git commit -m "Mensagem"
+## git commit -m "Mensagem"
 Para commitar também os arquivos versionados mesmo não estando no Stage basta adicionar o parâmetro -a
 
-git commit -a -m "Mensagem"
+## git commit -a -m "Mensagem"
 Refazendo commit quando esquecer de adicionar um arquivo no Stage:
 
-git commit -m "Mensagem" --amend
+## git commit -m "Mensagem" --amend
 O amend é destrutivo e só deve ser utilizado antes do commit ter sido enviado ao servidor remoto.
 
-git reset
+
+### git reset
+
 [Desfazendo Coisas](https://comandosgit.github.io/#gitreset1)
 
 Em qualquer fase, você pode querer desfazer alguma coisa. Aqui, veremos algumas ferramentas básicas para desfazer modificações que você fez. Cuidado, porque você não pode desfazer algumas dessas mudanças. Essa é uma das poucas áreas no Git onde você pode perder algum trabalho se fizer errado.
@@ -125,7 +136,10 @@ git reflog
 E para aplicar:
 
 git merge {hash}
-git rm
+
+
+### git rm
+
 [Removendo Arquivos](https://comandosgit.github.io/#gitrm1)
 
 Para remover um arquivo do Git, você tem que removê-lo dos arquivos que estão sendo monitorados (mais precisamente, removê-lo da sua área de seleção) e então fazer o commit. O comando git rm faz isso e também remove o arquivo do seu diretório para você não ver ele como arquivo não monitorado (untracked file) na próxima vez.
@@ -133,7 +147,7 @@ Para remover um arquivo do Git, você tem que removê-lo dos arquivos que estão
 git rm -f {arquivo}
 Se você modificou o arquivo e já o adicionou na área de seleção, você deve forçar a remoção com a opção -f. Essa é uma funcionalidade de segurança para prevenir remoções acidentais de dados que ainda não foram gravados em um snapshot e não podem ser recuperados do Git.
 
-git mv
+### git mv
 [Movendo Arquivos](https://comandosgit.github.io/#gitmv1)
 
 Diferente de muitos sistemas VCS, o Git não monitora explicitamente arquivos movidos.
@@ -150,8 +164,9 @@ git add README
 O Git descobre que o arquivo foi renomeado implicitamente, então ele não se importa se você renomeou por este caminho ou com o comando mv. A única diferença real é que o comando mv é mais conveniente, executa três passos de uma vez. O mais importante, você pode usar qualquer ferramenta para renomear um arquivo, e usar add/rm depois, antes de consolidar com o commit.
 
 
-Branch e Merge
-git branch
+### Branch e Merge
+
+### git branch
 
 Um branch no Git é simplesmente um leve ponteiro móvel para um dos commits. O nome do branch padrão no Git é master. Como você inicialmente fez commits, você tem um branch principal (master branch) que aponta para o último commit que você fez. Cada vez que você faz um commit ele avança automaticamente.
 O que acontece se você criar um novo branch? Bem, isso cria um novo ponteiro para que você possa se mover. Vamos dizer que você crie um novo branch chamado testing. Você faz isso com o comando git branch:
@@ -164,7 +179,7 @@ git checkout testing
 Isto move o HEAD para apontar para o branch testing.
 
 
-git checkout
+### git checkout
 
 [Mudando de Branch](https://comandosgit.github.io/#gitcheckout1)
 
@@ -176,7 +191,8 @@ git merge
 
 Suponha que você decidiu que o trabalho na tarefa #53 está completo e pronto para ser feito o merge no branch master. Para fazer isso, você fará o merge do seu branch iss53, bem como o merge do branch hotfix de antes. Tudo que você tem a fazer é executar o checkout do branch para onde deseja fazer o merge e então rodar o comando git merge:
 
-git checkout master
+### git checkout master
+
 git merge iss53
 git mergetool
 [Resolvendo conflitos](https://comandosgit.github.io/#gitmergetool1)
@@ -199,20 +215,23 @@ git stash
 Muitas vezes, quando você está trabalhando em uma parte do seu projeto, as coisas estão em um estado confuso e você quer mudar de branch por um tempo para trabalhar em outra coisa. O problema é, você não quer fazer o commit de um trabalho incompleto somente para voltar a ele mais tarde. A resposta para esse problema é o comando git stash.
 Você quer mudar de branch, mas não quer fazer o commit do que você ainda está trabalhando; você irá fazer o stash das modificações. Para fazer um novo stash na sua pilha, execute:
 
-git stash
+### git stash
+
 Seu diretório de trabalho estará limpo.
 Neste momento, você pode facilmente mudar de branch e trabalhar em outra coisa; suas alterações estão armazenadas na sua pilha. Para ver as stashes que você guardou, você pode usar
 
-git stash list
+### git stash list
+
 Você pode aplicar aquele que acabou de fazer o stash com o comando mostrado na saída de ajuda do comando stash original: git stash apply. Se você quer aplicar um dos stashes mais antigos, você pode especificá-lo, assim: git stash apply stash@{2}. Se você não especificar um stash, Git assume que é o stash mais recente e tenta aplicá-lo.
 
-git tag
+### git tag
+
 [Tagging](https://comandosgit.github.io/#gitstag1)
 
 Git tem a habilidade de criar tags em pontos específicos na história do código como pontos importantes. Geralmente as pessoas usam esta funcionalidade para marcar pontos de release (v1.0, e por aí vai). Nesta seção, você aprenderá como listar as tags disponíveis, como criar novas tags, e quais são os tipos diferentes de tags.
 Para listar as tags execute:
 
-git tag
+### git tag
 Para criar uma tag basta executar o seguinte comando, caso não queira criar a tag anotada, somente retire os parâmetros -a e -m.
 
 git tag -a v1.4 -m 'my version 1.4'
@@ -223,16 +242,20 @@ git fetch
 
 Para pegar dados dos seus projetos remotos, você pode executar:
 
-git fetch origin
+### git fetch origin
+
 Esse comando vai até o projeto remoto e pega todos os dados que você ainda não tem. Depois de fazer isso, você deve ter referências para todos os branches desse remoto, onde você pode fazer o merge ou inspecionar a qualquer momento.
 
-git pull
+### git pull
+
 [Atualizando local](https://comandosgit.github.io/#gitpull1)
 
 Incorpora as alterações de um repositório remoto no branch atual. Em seu modo padrão, git pull é uma abreviação para git fetch seguido de git merge FETCH_HEAD. Por exemplo, se eu estiver em uma branch chamada develop e quiser atualizar caso haja atualizações remotamente:
 
-git pull origin develop
-git push
+### git pull origin develop
+
+### git push
+
 [Empurrando seus commits](https://comandosgit.github.io/#gitpush1)
 
 O git push é o comando em que você transfere commits a partir do seu repositório local para um repositório remoto. É a contrapartida do git fetch, que busca importações e comprometem as agências locais, utilizando o git push as exportações comprometem as filiais remotas. Para fazer isso, você executa git push [nome_do_repositório_remoto] [nome_da_sua_branch_local], que vai tentar fazer que o [nome_do_repositório_remoto] receba a sua branch [nome_da_sua_branch_local] contendo todos seus commits com alterações. Por exemplo:
@@ -240,7 +263,17 @@ O git push é o comando em que você transfere commits a partir do seu repositó
 ### git push origin develop
 
 
-
+Normalmente os passos iniciais para começar a trabalhar seguem a seguinte rotina:
+1 -  Você entra em repositorio do git, pegar o endereço para clonar
+![image](https://user-images.githubusercontent.com/13774108/184974279-d9aa3ebd-67d6-4094-9610-cd65f2eba5c9.png)
+2 - Copiado o endereço, você abre o GIT BASH, entra na Pasta onde armazenará a versão do projeto, digite GIT CLONE e o Endereço obtivo no repositório.
+![image](https://user-images.githubusercontent.com/13774108/184974835-216d7301-e15c-4e3d-b186-823b536caa4b.png)
+3 - Após esse passo o projeto estará clonado em sua máquina, geralmente você estará na branch default(master), para entrar na BRANC de trabalho 
+você terá que digitar GIT CHECKOUT e o nome da branch, assim você navegará na branch algo e trabalhará nela.
+4 - Após abrir o código em sua IDE, verifique se vc está na BRANCH que deseja trabalhar. 
+5 - Após ter feito a alteração ou criação de código, você então dará um GIT STATUS para ver qual itens foram alterados ou incluídos, caso seja projeto novo, você terá que dar um GIT ADD +nome do arquivo, caso os arquivos já estejam monitorados pelo GIT, você apenas dar um GIT COMMIT e passará a mensagem com -M '', assim as alterações estarão comitadas. Após ter incluído e comitado os arquivs, vc dará um GIT PUSH para enviar os arquivos 'COMIITADOS' para a branch que está no repositório GIT online. 
+6 - Antes de fazer um GIT PUSH é interessante e fortemente recomendado que você compile o código, faça testes, rode um MVN CLEAN INSTALL para atestar que suas alterações não quebraram o código.
+7 - Após atestar que está tudo ok, o trabalho se finalizaria no pedido de MERGE REQUEST, que é uma solicitação para um aprovador(TECH LEAD) onde você pede uma aprovação de seu código para ser incluído em uma outra BRANCH, geralmente para branhc DEVELOP ou outra, conforme a organização.
 
 
 
