@@ -1,4 +1,4 @@
-**### ## ## Criação do projeto de Frontend**
+### Criação do projeto de Frontend
 
 Entrei no diretório do projeto pelo CMD > npx create-react-app frontend
 
