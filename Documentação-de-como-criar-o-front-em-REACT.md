@@ -19,4 +19,27 @@ We'll be using Bootstrap's CSS and reactstrap's components to create a better-lo
 
 Let's add Bootstrap's CSS file as an import in app/src/index.js
 
+### Starting Our React UI
+
+`npm start`
+
+
+When accessing http://localhost:3000/ in our browser, we should see the React sample page:
+
+![image](https://user-images.githubusercontent.com/13774108/223484984-722d99f8-48f1-481f-af0c-4b2f786c3c65.png)
+
+
+
+### Calling Our Spring Boot API
+
+Calling our Spring Boot API requires setting up our React application's package.json file to configure a proxy when calling the API.
+
+For that, we'll include the URL for our API in package.json:
+
+
+`"proxy": "http://localhost:8080",`
+
+Next, let's edit frontend/src/App.js so that it calls our API to show the list of clients with the name and email properties:
+
+
 
