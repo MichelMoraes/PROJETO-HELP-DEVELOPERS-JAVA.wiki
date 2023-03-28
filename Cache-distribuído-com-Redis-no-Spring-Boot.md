@@ -46,10 +46,10 @@ Obs: Como é apenas um exemplo foi utilizado o h2 para simplificar, mas poderia 
 
 Após a configuração do banco de dados, vamos adicionar a dependência starter-data-redis que será responsável por ativar as funcionalidades de cache na aplicação Spring Boot e definir a implementação do Redis.
 
-`<dependency>
+<dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-data-redis</artifactId>
     <version>2.1.2.RELEASE</version>
-</dependency>`
+</dependency>
 
 
