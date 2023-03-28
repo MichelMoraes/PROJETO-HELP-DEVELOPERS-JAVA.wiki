@@ -25,7 +25,7 @@ Vamos começar pela inicialização do Redis, o qual podemos subir através de u
 Vamos adicionar as seguintes dependências no projeto Spring Boot: starter-web para disponibilizar os serviços, starter-data-jpa pois vamos utilizar o banco relacional h2 para armazenamento definitivo dos dados.
 
 
-<dependency>
+"<dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-web</artifactId>
     <version>2.1.2.RELEASE</version>
@@ -40,7 +40,7 @@ Vamos adicionar as seguintes dependências no projeto Spring Boot: starter-web p
     <artifactId>h2</artifactId>
     <version>1.4.197</version>
     <scope>runtime</scope>
-</dependency>
+</dependency>"
 
 
 
