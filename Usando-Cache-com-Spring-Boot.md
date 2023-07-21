@@ -1,7 +1,7 @@
 Replicação de Post
 Original: https://blog.gft.com/br/2023/03/14/usando-cache-com-spring-boot/
 
-O que é cache?
+**## O que é cache?**
 No contexto de software, cache é um componente que mantem em memória um conjunto de dados para que possa, em chamadas futuras, ser acessado mais rapidamente que em outros sistemas de armazenamento, como banco de dados ou arquivos no sistema operacional.
 
 A função de um cache é melhorar a performance do software no que se refere ao acesso a dados. Como normalmente não é possível manter todos os dados usados pelo software (seja em banco de dados ou arquivos) em memória, a ideia é manter em cache os dados mais acessados durante o ciclo de execução do software.
@@ -9,7 +9,7 @@ A função de um cache é melhorar a performance do software no que se refere ao
 A configuração do cache é muito importante para chegar a um uso eficiente do mesmo. Por esse motivo, é importante conhecer os dados que precisam e/ou desejam armazenar em cache, para poder dimensionar seu tamanho (quantos objetos irá manter), tempo de permanência dos dados no cache (TTL – Time To Live – quanto tempo o objeto será mantido no cache), etc.
 
 
-Spring Boot e Cache
+**## Spring Boot e Cache**
 Esse tutorial parte do princípio que o leitor conheça Spring Boot, Spring Data JPA e Banco de Dados.
 
 É muito simples usar a implementação padrão de cache (SimpleCacheManager usando ConcurrentHashMap) numa aplicação Spring Boot. Para isso basta acrescentar a dependência do starter “spring-boot-starter-cache” para que todas as dependências necessárias para habilitar o cache na aplicação sejam adicionadas ao projeto.
@@ -20,19 +20,24 @@ Os provedores de cache suportados pelo Spring Boot são:
 
 
 [Hazelcast](https://docs.spring.io/spring-boot/docs/current/reference/html/io.html#io.caching.provider.hazelcast)
+
 [Infinispan](https://docs.spring.io/spring-boot/docs/current/reference/html/io.html#io.caching.provider.infinispan)
+
 [Couchbase](https://docs.spring.io/spring-boot/docs/current/reference/html/io.html#io.caching.provider.couchbase)
+
 [Redis](https://docs.spring.io/spring-boot/docs/current/reference/html/io.html#io.caching.provider.redis)
+
 [Caffeine](https://docs.spring.io/spring-boot/docs/current/reference/html/io.html#io.caching.provider.caffeine)
+
 [Cache2k](https://docs.spring.io/spring-boot/docs/current/reference/html/io.html#io.caching.provider.cache2k)
 
 
-Maven:
+**Maven:**
 
-<dependency>
+`<dependency>
    <groupId>org.springframework.boot</groupId>
    <artifactId>spring-boot-starter-cache</artifactId>
-</dependency>
+</dependency>`
 
 Gradle:
 
@@ -40,35 +45,35 @@ implementation 'org.springframework.boot:spring-boot-starter-cache
 
 
 
-Configurações
+**## Configurações**
 A configuração padrão para o Spring Boot usar o cache é muito simples, para outras implementações, as configurações variam, algumas delas podem requerer um arquivo XML específico.
 
 Para fazer uso do cache, é necessário aplicar anotações nos métodos que usarão o cache. É possível também fazer isso através de arquivos XML, mas não é o foco desse artigo.
 
  
 
-As Anotações
-@EnableCaching: Essa anotação é que habilita a aplicação a processar as demais anotações de cache.
+**## As Anotações**
+**@EnableCaching**: Essa anotação é que habilita a aplicação a processar as demais anotações de cache.
 
 Ela pode ser aplicada na classe main da aplicação ou na classe de configuração do cache, quando essa classe for necessária.
 
-@SpringBootApplication
+`@SpringBootApplication
 @EnableCaching
 public class CachingApplication {
  
 
 @Configuration
 @EnableCaching
-public class CachingConfig {
+public class CachingConfig {`
  
 
-@Cacheable: Essa anotação é usada para marcar métodos que o resultado (retorno) será armazenado em cache e, em subsequentes chamadas do método, retornará o valor que está no cache ao reexecutá-lo. Essa anotação normalmente é usada nos método que pesquisam objetos.
+**@Cacheable**: Essa anotação é usada para marcar métodos que o resultado (retorno) será armazenado em cache e, em subsequentes chamadas do método, retornará o valor que está no cache ao reexecutá-lo. Essa anotação normalmente é usada nos método que pesquisam objetos.
 
-@Cacheable("books")
+`@Cacheable("books")
 public Book getBookByIsbn(String isbn) {
     log.info("Get Book by ISBN {}", isbn);
     return repository.findByIsbn(isbn).orElse(null);
-}
+}`
 
 As implementações de cache no fundo é um map – chave/valor onde no caso são os parâmetros do método, baseado no seguinte algoritmo:
 
@@ -80,13 +85,13 @@ Mais de um parâmetro, retorna uma chave calculada com os hashes de todos os par
 
 Para os casos de mais de um parâmetro, pode-se usar o atributo key para definir a chave para o cache. Pode-se usar SpEL (Spring Expression Language) para pegar o argumento que deseja para gerar a chave.
 
-
+`
 @Cacheable(value="books", key="#isbn")
 public Book findBook(ISBN isbn, boolean checkWarehouse, boolean includeUsed) 
 
 @Cacheable(value="books", key="#isbn.rawNumber")public Book findBook(ISBN isbn, boolean checkWarehouse, boolean includeUsed)
 
-@Cacheable(value="books", key="T(someType).hash(#isbn)")public Book findBook(ISBN isbn, boolean checkWarehouse, boolean includeUsed)
+@Cacheable(value="books", key="T(someType).hash(#isbn)")public Book findBook(ISBN isbn, boolean checkWarehouse, boolean includeUsed)`
 
 
 
@@ -94,24 +99,24 @@ Veja a tabela de metadados SpEL disponíveis para Cache no final do artigo.
 
  
 
-@CachePut: Essa anotação é usada para marcar métodos onde são atualizados objetos que estão em cache, substituindo-os previamente e armazenando antes de sua alteração. Essa anotação suporta as mesmas opções/atributos da @Cacheable.
+**@CachePut**: Essa anotação é usada para marcar métodos onde são atualizados objetos que estão em cache, substituindo-os previamente e armazenando antes de sua alteração. Essa anotação suporta as mesmas opções/atributos da @Cacheable.
 
-@CachePut(value = "books", key = "#result.isbn")
+`@CachePut(value = "books", key = "#result.isbn")
 public Book updateBook(BookDto dto) {
     return repository.save(mapper.toEntity(dto));
-}
+}`
 
 
-@CacheEvict: Essa anotação é usada para marcar métodos onde são excluídos/removidos objetos que estão em cache. Ela também suporta as mesmas opções/atributos da @Cacheable e tem uma opção a mais, “allEntries” para indicar para remover todas os objetos do cache. Quando essa opção é “true”, não são avaliados os parâmetros do método para identificar o objeto no cache.
+**@CacheEvict**: Essa anotação é usada para marcar métodos onde são excluídos/removidos objetos que estão em cache. Ela também suporta as mesmas opções/atributos da @Cacheable e tem uma opção a mais, “allEntries” para indicar para remover todas os objetos do cache. Quando essa opção é “true”, não são avaliados os parâmetros do método para identificar o objeto no cache.
 
-@CacheEvict(value = "books", allEntries=true)public void loadBooks(InputStream batch)
+`@CacheEvict(value = "books", allEntries=true)public void loadBooks(InputStream batch)
  
 
 @CacheEvict(value = "books")
 public void deleteBookByIsbn(String isbn) {
     long deleted = repository.deleteBookByIsbn(isbn);
     log.info("Records deleted {}", deleted);
-}
+}`
 
 
 Comportamento padrão, mas não intuitivo
@@ -125,7 +130,7 @@ Se precisar usar o método “cacheado” dentro da própria classe, é preciso 
 
 
 
-CacheManager
+## **CacheManager**
 A classe CacheManager permite total controle do cache, permitindo que sua aplicação pesquise, inclua e remova objetos de acordo com suas necessidades.
 
 Quando se usa a implementação padrão do Spring Boot, ao processar as anotações, em tempo de instanciação da aplicação, é criado um Cache Manager com todos os caches que estão descritos em todas as anotações @Cacheable da aplicação.
@@ -161,11 +166,11 @@ getCache: pegar o map, quem implementa  cache  com os objetos armazenados, pelo 
 
 put: inserir um objeto no map do cache definido, deve passar a chave e objeto a ser inserido no cache.
 
-public Student saveStudent(StudentDto dto) {
+`public Student saveStudent(StudentDto dto) {
     Student student = repository.save(mapper.toEntity(dto));
     getCache().put(dto.getEnrollment(), student);
     return student;
-}
+}`
 
 
 get: pegar um objeto do map do cache pela sua chave.
@@ -194,7 +199,7 @@ evict: remove um objeto do map do cache pela sua chave.
 
 
 
-Cuidados
+**## Cuidados**
 Em uma aplicação multi-thread, o acesso ao cache deve ser “thread safe”. Para isso há um atributo nas anotações, chamado “sync=<boolean>” que quando é true torna o cache sincronizado.
 
 Para aplicações que estão em nuvem e que podem ter várias réplicas para prover escalabilidade, quando o cache está interno à aplicação, cada instância terá seu próprio cache, ou seja poderá haver duplicidade de dados nos caches, bem como uma instância precisar ia buscar o dado no banco quando esse já está no cache de outra instância. Para evitar esse cenário,  , mas fora dela, provido por implementação que suporte essa característica, como o Redis.
