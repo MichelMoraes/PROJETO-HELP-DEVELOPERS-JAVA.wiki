@@ -9,10 +9,13 @@ Primeiro vamos verificar as Variáveis de Ambiente que já existem para sabermos
 No Windows XP o atalho acima abrirá direto as Propriedades do Sistema (passo 3).
 
 2 - Clique em Configurações avançadas do sistema:
+
 ![image](https://github.com/user-attachments/assets/0f5c74e5-a34f-4a62-a88c-6b816fe8531b)
 
 3 - Na aba "Avançado" clique em "Variáveis de Ambiente...":
+
 ![image](https://github.com/user-attachments/assets/8e85ad76-222d-45b6-907b-93aa6ff68bfc)
+
 
 4 - Serão exibidas todas as Variáveis de Ambiente. Procure a Variável JAVA_HOME, caso não exista, clique "Novo..." nas Variáveis do sistema:
 
